@@ -4,67 +4,178 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gallery | RCCG Citadel of God</title>
-  <link rel="stylesheet" href="./src/output.css">
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <style>
+    .font-sora { font-family: 'Sora', sans-serif; }
+
+    /* Mobile Menu Styles */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80%;
+      max-width: 300px;
+      height: 100vh;
+      background: #0f172a;
+      transition: right 0.3s ease-in-out;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+
+    .mobile-menu.active {
+      right: 0;
+    }
+
+    .menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease-in-out;
+      z-index: 999;
+    }
+
+    .menu-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+  </style>
 </head>
-<body class="font-[Sora]">
 
-<!-- Navbar (reuse same as index.html) -->
-<div class="font-[Sora]">
-    <ul class="flex gap-10 relative">
-      <li><a href="index.html">Home</a></li>
+<body class="font-sora bg-[#f8f8f8]">
 
-      <!-- Dropdown Parent -->
-      <li class="relative group cursor-pointer">
-        <a href="#" class="flex items-center gap-1">Who We Are</a>
+<!-- FIRST SECTION (Hero + Responsive Navbar) -->
+<section id="gallery-hero">
+  <div class="relative h-[400px] md:h-[500px] bg-cover bg-center flex flex-col justify-center text-white px-4 md:px-6"
+    style="background-image: url('./images/gallery.jpg');">
 
-        <!-- Dropdown Menu -->
-        <ul class="absolute left-0 mt-2 w-64 bg-white text-black rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
-          <li>
-            <a href="#vision" class="block px-4 py-2 hover:bg-gray-100">Vision / Mission Statement</a>
+    <div class="absolute inset-0 bg-black/70"></div>
+
+    <!-- Navigation -->
+    <div class="absolute top-4 md:top-8 left-4 md:left-[70px] right-4 md:right-0 md:w-[90%] flex flex-row p-3 md:p-5 bg-transparent text-white justify-between items-center z-20">
+
+      <!-- Logo -->
+      <div>
+        <img class="h-12 md:h-20" src="images/Rccg_logo.png" alt="RCCG Logo">
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-white text-2xl z-50">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex font-sora">
+        <ul class="flex flex-row gap-10">
+          <li><a href="index.html" class="hover:text-green-500">Home</a></li>
+          <li class="relative group cursor-pointer">
+            <a href="#" class="flex items-center gap-1">Who We Are</a>
+            <ul
+              class="absolute left-0 mt-2 w-64 bg-white text-black rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+              <li><a href="#vision" class="block px-4 py-2 hover:bg-gray-100">Vision / Mission Statement</a></li>
+              <li><a href="beliefs.html" class="block px-4 py-2 hover:bg-gray-100">Our Beliefs</a></li>
+            </ul>
           </li>
-          <li>
-            <a href="beliefs.html" class="block px-4 py-2 hover:bg-gray-100">Our Beliefs</a>
-          </li>
+          <li><a href="index.html#programmes" class="hover:text-green-500">Our Programmes</a></li>
+          <li><a href="index.html#event" class="hover:text-green-500">Upcoming Events</a></li>
+          <li><a href="gallery.html" class="hover:text-green-500">Gallery</a></li>
         </ul>
-      </li>
+      </div>
 
-      <li><a href="#programmes">Our Programmes</a></li>
-      <li><a href="#event">Upcoming Events</a></li>
-      <li><a href="gallery.html">Gallery</a></li>
-    </ul>
+      <!-- Desktop Button -->
+      <button class="hidden md:block py-3 px-4 font-sora bg-green-800 text-white hover:bg-green-700 transition">
+        Welcome Home!
+      </button>
+    </div>
+
+    <!-- Mobile Overlay & Slide Menu -->
+    <div id="menu-overlay" class="menu-overlay"></div>
+
+    <div id="mobile-menu" class="mobile-menu">
+      <div class="p-6">
+        <!-- Close Button -->
+        <button id="close-menu-btn" class="text-white text-2xl mb-8 float-right">
+          <i class="fas fa-times"></i>
+        </button>
+
+        <div class="clear-both"></div>
+
+        <!-- Logo -->
+        <div class="mb-8">
+          <img class="h-16" src="images/Rccg_logo.png" alt="RCCG Logo">
+        </div>
+
+        <!-- Menu Items -->
+        <nav class="font-sora">
+          <ul class="space-y-6">
+            <li><a href="index.html" class="text-white text-lg hover:text-green-500 transition block">Home</a></li>
+            <li>
+              <button id="who-we-are-btn" class="text-white text-lg hover:text-green-500 transition flex items-center justify-between w-full">
+                <span>Who We Are</span>
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <ul id="who-we-are-submenu" class="hidden ml-4 mt-3 space-y-3">
+                <li><a href="index.html#vision" class="text-gray-300 hover:text-green-500 transition block">Vision / Mission Statement</a></li>
+                <li><a href="beliefs.html" class="text-gray-300 hover:text-green-500 transition block">Our Beliefs</a></li>
+              </ul>
+            </li>
+            <li><a href="index.html#programmes" class="text-white text-lg hover:text-green-500 transition block">Our Programmes</a></li>
+            <li><a href="index.html#event" class="text-white text-lg hover:text-green-500 transition block">Upcoming Events</a></li>
+            <li><a href="gallery.html" class="text-white text-lg hover:text-green-500 transition block">Gallery</a></li>
+          </ul>
+        </nav>
+
+        <button class="w-full mt-8 py-3 px-4 font-sora bg-green-800 text-white hover:bg-green-700 transition rounded">Welcome Home!</button>
+
+        <!-- Social Links -->
+        <div class="flex gap-4 mt-8 justify-center">
+          <a href="#" class="text-gray-400 hover:text-green-500 text-xl"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-gray-400 hover:text-green-500 text-xl"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-gray-400 hover:text-green-500 text-xl"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="text-gray-400 hover:text-green-500 text-xl"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 text-center" data-aos="fade-up">
+      <h1 class="text-4xl md:text-6xl font-bold">Our Gallery</h1>
+      <p class="text-lg md:text-2xl mt-4 font-sora text-gray-200">Beautiful moments captured in Citadel</p>
+    </div>
   </div>
-
-  <!-- Button -->
-  <button class="py-3 px-4 font-[Sora] bg-green-800 text-white">Welcome Home!</button>
-</div><!-- Hero Section -->
-<section class="relative h-[400px] bg-cover bg-center flex items-center justify-center text-white"
-  style="background-image: url('./images/gallery.jpg');">
-  <div class="absolute inset-0 bg-black/60"></div>
-  <h1 class="relative z-10 text-5xl font-bold">Our Gallery</h1>
 </section>
 
-<!-- Gallery Section -->
-<section class="py-20 px-14 bg-[#f8f8f8]">
-  <h2 class="text-3xl font-semibold mb-10 text-center">Moments in <span class="text-green-800">Citadel</span></h2>
+<!-- GALLERY SECTIONS -->
+<section class="py-20 px-6 md:px-14 bg-[#f8f8f8]">
+  <h2 class="text-3xl font-semibold mb-10 text-center" data-aos="fade-up">
+    Moments in <span class="text-green-800">Citadel</span>
+  </h2>
   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-    <!-- Single Image Card -->
-    <div class="relative group cursor-pointer">
-      <img src="images/_MG_9122.jpg" alt="" class="rounded-lg w-full h-64 object-cover shadow-md">
-      <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition">
+    <div class="relative group cursor-pointer" data-aos="zoom-in">
+      <img src="images/_MG_9122.jpg" alt="Gallery Image" class="rounded-lg w-full h-64 object-cover shadow-md">
+      <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition">
         <div class="flex items-center justify-center h-full">
           <i class="fas fa-search text-white text-2xl"></i>
         </div>
       </div>
     </div>
+    <!-- Additional images go here if needed -->
   </div>
 </section>
 
-<section class="py-20 px-14 bg-[#f8f8f8]">
-  <h2 class="text-3xl font-semibold mb-10 text-center">Life in <span class="text-green-800">Citadel</span></h2>
+<section class="py-20 px-6 md:px-14 bg-[#f8f8f8]">
+  <h2 class="text-3xl font-semibold mb-10 text-center" data-aos="fade-up">
+    Life in <span class="text-green-800">Citadel</span>
+  </h2>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
     <img data-aos="fade-up" data-aos-delay="100" class="rounded-xl shadow-md" src="images/_MG_9078.jpg" alt="">
@@ -74,6 +185,55 @@
   </div>
 </section>
 
+<!-- FOOTER -->
+<footer class="bg-[#0f172a] text-white py-10 md:py-16 px-6 md:px-14 font-sora">
+  <p class="text-center text-gray-400 text-sm md:text-base">
+    © <span id="year"></span> RCCG Citadel of God, Eket. All Rights Reserved.
+  </p>
+</footer>
+
+<!-- JavaScript -->
 <script>
-  AOS.init({ duration: 800, once: true });
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  AOS.init({
+    duration: 1200,
+    once: true,
+    easing: 'ease-in-out'
+  });
+
+  // Mobile Menu Logic
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const closeMenuBtn = document.getElementById('close-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuOverlay = document.getElementById('menu-overlay');
+  const whoWeAreBtn = document.getElementById('who-we-are-btn');
+  const whoWeAreSubmenu = document.getElementById('who-we-are-submenu');
+
+  mobileMenuBtn.addEventListener('click', () => {
+    mobileMenu.classList.add('active');
+    menuOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  });
+
+  function closeMenu() {
+    mobileMenu.classList.remove('active');
+    menuOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  closeMenuBtn.addEventListener('click', closeMenu);
+  menuOverlay.addEventListener('click', closeMenu);
+
+  whoWeAreBtn.addEventListener('click', () => {
+    whoWeAreSubmenu.classList.toggle('hidden');
+    const icon = whoWeAreBtn.querySelector('i');
+    icon.classList.toggle('fa-chevron-down');
+    icon.classList.toggle('fa-chevron-up');
+  });
+
+  const menuLinks = mobileMenu.querySelectorAll('a');
+  menuLinks.forEach(link => link.addEventListener('click', closeMenu));
 </script>
+</body>
+</html>

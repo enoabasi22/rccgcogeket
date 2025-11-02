@@ -1,299 +1,433 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-     <meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./src/output.css">
+    <script src="https://cdn.tailwindcss.com"></script>
     <title>RCCG COG</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
-<link rel="stylesheet" href="myProjects/webProject/icofont/css/icofont.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
-<!-- AOS Animation Library -->
-<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        .font-sora { font-family: 'Sora', sans-serif; }
+        
+        /* Mobile Menu Styles */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: #0f172a;
+            transition: right 0.3s ease-in-out;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .mobile-menu.active {
+            right: 0;
+        }
+        
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out;
+            z-index: 999;
+        }
+        
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
 </head>
 <body>
 
 <!--First Section-->
-<section class="" id="first-section">
-    <div class="relative h-[600px] bg-cover bg-center flex flex-col justify-center text-white px-5" 
-     style="background-image: url('./images/_MG_9160.jpg');">
+<section id="first-section">
+    <div class="relative h-[500px] md:h-[600px] bg-cover bg-center flex flex-col justify-center text-white px-4 md:px-5" 
+         style="background-image: url('./images/_MG_9160.jpg');">
+        
+        <div class="absolute inset-0 bg-black/75"></div>
 
-  <!-- Dark overlay -->
-  <div class="absolute inset-0 bg-black/75"></div>
+        <!-- Navigation -->
+        <div class="absolute top-4 md:top-8 left-4 md:left-[70px] right-4 md:right-0 md:w-[90%] flex flex-row p-3 md:p-5 bg-transparent text-white justify-between items-center z-20">
+            <!-- Logo -->
+            <div>
+                <img class="h-12 md:h-20" src="images/Rccg_logo.png" alt="RCCG Logo">
+            </div>
 
-<div class="absolute top-8 left-[70px] w-[90%] flex p-5 bg-transparent text-white justify-between items-center z-20">
-  <!-- Logo -->
-  <div>
-    <img class="h-20" src="images/Rccg_logo.png" alt="">
-  </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl z-50">
+                <i class="fas fa-bars"></i>
+            </button>
 
-  <!-- Navigation -->
-  <div class="font-[Sora]">
-    <ul class="flex gap-10 relative">
-      <li><a href="index.html">Home</a></li>
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex font-sora">
+                <ul class="flex flex-row gap-10">
+                    <li><a href="index.html" class="hover:text-green-500">Home</a></li>
+                    <li class="relative group cursor-pointer">
+                        <a href="#" class="flex items-center gap-1">Who We Are</a>
+                        <ul class="absolute left-0 mt-2 w-64 bg-white text-black rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                            <li><a href="#vision" class="block px-4 py-2 hover:bg-gray-100">Vision / Mission Statement</a></li>
+                            <li><a href="beliefs.html" class="block px-4 py-2 hover:bg-gray-100">Our Beliefs</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#programmes" class="hover:text-green-500">Our Programmes</a></li>
+                    <li><a href="#event" class="hover:text-green-500">Upcoming Events</a></li>
+                    <li><a href="gallery.html" class="hover:text-green-500">Gallery</a></li>
+                </ul>
+            </div>
 
-      <!-- Dropdown Parent -->
-      <li class="relative group cursor-pointer">
-        <a href="#" class="flex items-center gap-1">Who We Are</a>
+            <!-- Desktop Button -->
+            <button class="hidden md:block py-3 px-4 font-sora bg-green-800 text-white hover:bg-green-700 transition">Welcome Home!</button>
+        </div>
 
-        <!-- Dropdown Menu -->
-        <ul class="absolute left-0 mt-2 w-64 bg-white text-black rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
-          <li>
-            <a href="#vision" class="block px-4 py-2 hover:bg-gray-100">Vision / Mission Statement</a>
-          </li>
-          <li>
-            <a href="beliefs.html" class="block px-4 py-2 hover:bg-gray-100">Our Beliefs</a>
-          </li>
-        </ul>
-      </li>
+        <!-- Mobile Menu Overlay -->
+        <div id="menu-overlay" class="menu-overlay"></div>
 
-      <li><a href="#programmes">Our Programmes</a></li>
-      <li><a href="#event">Upcoming Events</a></li>
-      <li><a href="gallery.html">Gallery</a></li>
-    </ul>
-  </div>
+        <!-- Mobile Slide-out Menu -->
+        <div id="mobile-menu" class="mobile-menu">
+            <div class="p-6">
+                <!-- Close Button -->
+                <button id="close-menu-btn" class="text-white text-2xl mb-8 float-right">
+                    <i class="fas fa-times"></i>
+                </button>
+                
+                <div class="clear-both"></div>
+                
+                <!-- Logo -->
+                <div class="mb-8">
+                    <img class="h-16" src="images/Rccg_logo.png" alt="RCCG Logo">
+                </div>
 
-  <!-- Button -->
-  <button class="py-3 px-4 font-[Sora] bg-green-800 text-white">Welcome Home!</button>
-</div>
+                <!-- Menu Items -->
+                <nav class="font-sora">
+                    <ul class="space-y-6">
+                        <li>
+                            <a href="index.html" class="text-white text-lg hover:text-green-500 transition block">Home</a>
+                        </li>
+                        <li>
+                            <button id="who-we-are-btn" class="text-white text-lg hover:text-green-500 transition flex items-center justify-between w-full">
+                                <span>Who We Are</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <ul id="who-we-are-submenu" class="hidden ml-4 mt-3 space-y-3">
+                                <li><a href="#vision" class="text-gray-300 hover:text-green-500 transition block">Vision / Mission Statement</a></li>
+                                <li><a href="beliefs.html" class="text-gray-300 hover:text-green-500 transition block">Our Beliefs</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#programmes" class="text-white text-lg hover:text-green-500 transition block">Our Programmes</a>
+                        </li>
+                        <li>
+                            <a href="#event" class="text-white text-lg hover:text-green-500 transition block">Upcoming Events</a>
+                        </li>
+                        <li>
+                            <a href="gallery.html" class="text-white text-lg hover:text-green-500 transition block">Gallery</a>
+                        </li>
+                    </ul>
+                </nav>
 
+                <!-- Welcome Button -->
+                <button class="w-full mt-8 py-3 px-4 font-sora bg-green-800 text-white hover:bg-green-700 transition rounded">
+                    Welcome Home!
+                </button>
 
-  <!-- Content (above overlay) -->
-  <div class="relative z-10 left-[70px] top-16 text-center" data-aos="fade-up">
-  <h1 class="text-4xl w-[90%] md:text-6xl font-bold mb-4 font-[Sora]">
-    The Redeemed Christian Church of God <br> 
-    <span class="text-green-800">Citadel of God.</span>
-  </h1>
-  <p class="text-lg md:text-2xl font-[Sora] mt-16">
-The dwelling place of God, where Jesus is LORD and men are transformed</p>
-</div>
-</div>
+                <!-- Social Links -->
+                <div class="flex gap-4 mt-8 justify-center">
+                    <a href="#" class="text-gray-400 hover:text-green-500 text-xl"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-green-500 text-xl"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-green-500 text-xl"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-green-500 text-xl"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
 
+        <!-- Hero Content -->
+        <div class="relative z-10 px-4 md:left-[70px] md:top-16 text-center md:text-left" data-aos="fade-up">
+            <h1 class="text-2xl md:text-4xl lg:text-6xl font-bold mb-4 font-sora w-full md:w-[90%]">
+                The Redeemed Christian Church of God <br> 
+                <span class="text-green-800">Citadel of God.</span>
+            </h1>
+            <p class="text-base md:text-lg lg:text-2xl font-sora mt-8 md:mt-16">
+                The dwelling place of God, where Jesus is LORD and men are transformed
+            </p>
+        </div>
+    </div>
 </section>
 
 <!--Second Section-->
-<section id="vision" class="py-32 px-16">
-  <h1 class="text-[20px] w-[60%] md:text-4xl font-bold mb-8 font-[Sora]" data-aos="fade-right">Vision and Mission Statement</h1>
-  <div class="flex gap-7 items-center">
-      <div data-aos="fade-left">
-         <ol class="font-[Sora] text-[20px] font-semibold leading-11 list-decimal">
-            <li>To make Heaven</li>
-            <li>To take as many people as possible along with us.</li>
-            <li>To have a member of RCCG in every family of all nations.</li>
-            <li>To accomplish No. 1 above, holiness will be our lifestyle.</li>
-            <li class="leading-6"> To accomplish No. 2 and 3 above, we will plant churches within five minutes walking distance in every city and town of developing countries and within five minutes driving distance in every city and town of developed countries.</li>
-            <li> We will pursue these objectives until every Nation in the world is reached for the Lord Jesus Christ</li>
-         </ol>
-      </div>
-  </div>
+<section id="vision" class="py-16 md:py-32 px-6 md:px-16">
+    <h1 class="text-xl md:text-3xl lg:text-4xl font-bold mb-8 font-sora w-full md:w-[60%]" data-aos="fade-right">
+        Vision and Mission Statement
+    </h1>
+    <div class="flex gap-7 items-center">
+        <div data-aos="fade-left">
+            <ol class="font-sora text-base md:text-xl font-semibold leading-8 md:leading-11 list-decimal space-y-3 pl-5">
+                <li>To make Heaven</li>
+                <li>To take as many people as possible along with us.</li>
+                <li>To have a member of RCCG in every family of all nations.</li>
+                <li>To accomplish No. 1 above, holiness will be our lifestyle.</li>
+                <li class="leading-6">To accomplish No. 2 and 3 above, we will plant churches within five minutes walking distance in every city and town of developing countries and within five minutes driving distance in every city and town of developed countries.</li>
+                <li>We will pursue these objectives until every Nation in the world is reached for the Lord Jesus Christ</li>
+            </ol>
+        </div>
+    </div>
 </section>
 
-
 <!--Third Section-->
-<section class="px-16 py-28 font-[Sora] bg-[#e7e4e4]">
-  <h2 class="text-[20px] w-[60%] md:text-4xl font-semibold mb-8 font-[Sora]" data-aos="fade-up">
-    Our Weekly Programs
-  </h2>
-  <div class="flex gap-6">
-    <div data-aos="flip-left">
-      <img class="mb-11" src="images/sunday.jpg" alt="">
-      <div>
-          <h4 class="text-[30px] font-semibold mb-3">Sunday Service</h4>
-          <h5 class="text-[20px] text-gray-500">Every Sunday, 9:00AM</h5>
-      </div>
+<section class="px-6 md:px-16 py-16 md:py-28 font-sora bg-[#e7e4e4]">
+    <h2 class="text-xl md:text-3xl lg:text-4xl font-semibold mb-8 font-sora w-full md:w-[60%]" data-aos="fade-up">
+        Our Weekly Programs
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div data-aos="flip-left">
+            <img class="mb-6 md:mb-11 w-full rounded-lg" src="images/sunday.jpg" alt="Sunday Service">
+            <div>
+                <h4 class="text-2xl md:text-3xl font-semibold mb-3">Sunday Service</h4>
+                <h5 class="text-lg md:text-xl text-gray-500">Every Sunday, 9:00AM</h5>
+            </div>
+        </div>
+        <div data-aos="flip-left" data-aos-delay="200">
+            <img class="mb-6 md:mb-11 w-full rounded-lg" src="images/What Does the Holy Spirit Do_.jpeg" alt="Digging Deep">
+            <h4 class="text-2xl md:text-3xl font-semibold mb-3">Digging Deep</h4>
+            <h5 class="text-lg md:text-xl text-gray-500">Every Tuesday, 5:00PM</h5>
+        </div>
+        <div data-aos="flip-left" data-aos-delay="400">
+            <img class="mb-6 md:mb-11 w-full rounded-lg" src="images/faith clinic.jpg" alt="Faith Clinic">
+            <h4 class="text-2xl md:text-3xl font-semibold mb-3">Faith Clinic</h4>
+            <h5 class="text-lg md:text-xl text-gray-500">Every Thursday, 5:00PM</h5>
+        </div>
     </div>
-    <div data-aos="flip-left" data-aos-delay="200">
-      <img class="mb-11" src="images/What Does the Holy Spirit Do_.jpeg" alt="">
-      <h4 class="text-[30px] font-semibold mb-3">Digging Deep</h4>
-      <h5 class="text-[20px] text-gray-500">Every Tuesday, 5:00PM</h5>
-    </div>
-    <div data-aos="flip-left" data-aos-delay="400">
-      <img class="mb-11" src="images/faith clinic.jpg" alt="">
-      <h4 class="text-[30px] font-semibold mb-3">Faith Clinic</h4>
-      <h5 class="text-[20px] text-gray-500">Every Thursday, 5:00PM</h5>
-    </div>
-  </div>
 </section>
 
 <!--Fourth Section-->
-<section class="py-36 px-14">
-  <div class="flex flex-col items-center" data-aos="zoom-in">
-    <h4 class="text-[20px] w-[25%] text-center md:text-5xl font-semibold mb-8 font-[Sora]">
-      THERE'S A PLACE FOR <span class="text-green-800">EVERYONE</span>
-    </h4>
-    <button class="py-3 px-4 font-[Sora] bg-green-800 text-white hover:scale-105 transition">
-      See all Ministries
-    </button>
-  </div>
-  <div class="flex gap-8 mt-10">
-    <div data-aos="fade-up" data-aos-delay="100">
-      <img class="rounded-[10px]" src="images/_MG_9165.jpg" alt="">
-      <h2 class="text-[17px] mt-5 font-[Sora] font-[500] text-black">Children & Teens Church</h2>
+<section class="py-16 md:py-36 px-6 md:px-14">
+    <div class="flex flex-col items-center" data-aos="zoom-in">
+        <h4 class="text-2xl md:text-4xl lg:text-5xl text-center font-semibold mb-8 font-sora w-full md:w-[50%] lg:w-[25%]">
+            THERE'S A PLACE FOR <span class="text-green-800">EVERYONE</span>
+        </h4>
+        <button class="py-3 px-6 font-sora bg-green-800 text-white hover:scale-105 transition">
+            See all Ministries
+        </button>
     </div>
-    <div data-aos="fade-up" data-aos-delay="200">
-      <img class="rounded-[10px]" src="images/women.jpg" alt="">
-      <h2 class="text-[17px] mt-5 font-[Sora] font-[500] text-black">Good Women Fellowship</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mt-10">
+        <div data-aos="fade-up" data-aos-delay="100">
+            <img class="rounded-[10px] w-full" src="images/_MG_9165.jpg" alt="Children & Teens Church">
+            <h2 class="text-base md:text-lg mt-5 font-sora font-medium text-black">Children & Teens Church</h2>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200">
+            <img class="rounded-[10px] w-full" src="images/women.jpg" alt="Good Women Fellowship">
+            <h2 class="text-base md:text-lg mt-5 font-sora font-medium text-black">Good Women Fellowship</h2>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="300">
+            <img class="rounded-[10px] w-full" src="images/men.jpg" alt="Redeemers Men Fellowship">
+            <h2 class="text-base md:text-lg mt-5 font-sora font-medium text-black">Redeemers Men Fellowship</h2>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="400">
+            <img class="rounded-[10px] w-full" src="images/youth.jpg" alt="Youth and Young Adults">
+            <h2 class="text-base md:text-lg mt-5 font-sora font-medium text-black">Youth and Young Adults</h2>
+        </div>
     </div>
-    <div data-aos="fade-up" data-aos-delay="300">
-      <img class="rounded-[10px]" src="images/men.jpg" alt="">
-      <h2 class="text-[17px] mt-5 font-[Sora] font-[500] text-black">Redeemers Men Fellowship</h2>
-    </div>
-    <div data-aos="fade-up" data-aos-delay="400">
-      <img class="rounded-[10px]" src="images/youth.jpg" alt="">
-      <h2 class="text-[17px] mt-5 font-[Sora] font-[500] text-black">Youth and Young Adults</h2>
-    </div>
-  </div>
 </section>
 
+<!--Programme Section-->
+<section id="programmes">
+    <div class="relative h-[500px] md:h-[600px] bg-cover bg-center flex flex-col justify-center text-white px-4 md:px-5" 
+         style="background-image: url('./images/_MG_9109.jpg');">
+        
+        <div class="absolute inset-0 bg-black/75"></div>
 
-<section class="" id="programmes">
-    <div class="relative h-[600px] bg-cover bg-center flex flex-col justify-center text-white px-5" 
-     style="background-image: url('./images/_MG_9109.jpg');">
-
-  <!-- Dark overlay -->
-  <div class="absolute inset-0 bg-black/75"></div>
-
-  <!-- Content (above overlay) -->
-  <div class="relative z-10 left-[70px] top-16">
-    <h1 class="text-4xl w-[60%] md:text-6xl font-bold mb-4 font-[Sora]">
-      Our Special Programme</h1>
-    <p class="text-lg md:text-2xl mb-8 font-[Sora]">
-      <span class="text-green-800 text-4xl font-[600] font-[Sora]">Command the Month</span> - a monthly prophetic instruction and declaration service.</p>
-    <p class="text-lg md:text-2xl mb-8 font-[Sora]">
-      6am every first day of the month or as announced.</p>
-  </div>
-</div>
+        <div class="relative z-10 px-4 md:left-[70px] md:top-16 text-center md:text-left">
+            <h1 class="text-2xl md:text-4xl lg:text-6xl font-bold mb-4 font-sora w-full md:w-[60%]">
+                Our Special Programme
+            </h1>
+            <p class="text-base md:text-lg lg:text-2xl mb-4 md:mb-8 font-sora">
+                <span class="text-green-800 text-2xl md:text-3xl lg:text-4xl font-semibold font-sora">Command the Month</span> - a monthly prophetic instruction and declaration service.
+            </p>
+            <p class="text-base md:text-lg lg:text-2xl font-sora">
+                6am every first day of the month or as announced.
+            </p>
+        </div>
+    </div>
 </section>
 
-    <section class="py-36 px-14">
+<!--Sundays Section-->
+<section class="py-16 md:py-36 px-6 md:px-14">
     <div class="flex flex-col items-center">
-        <h4 class="text-[20px] w-[25%] text-center md:text-5xl font-semibold mb-8 font-[Sora]">SUNDAYS <span class="text-[20px]">IN</span> <br><span class="text-green-800">CITADEL</span></h4>
-            <button class="py-3 px-4 font-[Sora] bg-green-800 text-white">Our Services</button>
+        <h4 class="text-2xl md:text-4xl lg:text-5xl text-center font-semibold mb-8 font-sora w-full md:w-[50%] lg:w-[25%]">
+            SUNDAYS <span class="text-lg md:text-xl">IN</span> <br><span class="text-green-800">CITADEL</span>
+        </h4>
+        <button class="py-3 px-6 font-sora bg-green-800 text-white hover:bg-green-700 transition">Our Services</button>
     </div>
-    <div class="flex gap-8 mt-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 md:gap-8 mt-10">
         <div>
-            <img class="rounded-[10px]" src="images/_MG_9076.jpg" alt="">
-            <h2 class="text-[17px] mt-5 font-[Sora] font-[500] text-black">First Sunday</h2>
-            <p>Thanksgiving Service</p>
+            <img class="rounded-[10px] w-full" src="images/_MG_9076.jpg" alt="First Sunday">
+            <h2 class="text-base md:text-lg mt-5 font-sora font-medium text-black">First Sunday</h2>
+            <p class="text-sm md:text-base">Thanksgiving Service</p>
         </div>
         <div>
-            <img class="rounded-[10px]" src="images/_MG_9138.jpg" alt="">
-            <h2 class="text-[17px] mt-5 font-[Sora] font-[500] text-black">Second Sunday</h2>
-            <p>Family Unity Service</p>
+            <img class="rounded-[10px] w-full" src="images/_MG_9138.jpg" alt="Second Sunday">
+            <h2 class="text-base md:text-lg mt-5 font-sora font-medium text-black">Second Sunday</h2>
+            <p class="text-sm md:text-base">Family Unity Service</p>
         </div>
         <div>
-            <img class="rounded-[10px]" src="images/youth.jpg" alt="">
-            <h2 class="text-[17px] mt-5 font-[Sora] font-[500] text-black">Third Sunday</h2>
-            <p>YAYA (Youth Service)</p>
+            <img class="rounded-[10px] w-full" src="images/youth.jpg" alt="Third Sunday">
+            <h2 class="text-base md:text-lg mt-5 font-sora font-medium text-black">Third Sunday</h2>
+            <p class="text-sm md:text-base">YAYA (Youth Service)</p>
         </div>
         <div>
-            <img class="rounded-[10px]" src="images/download (1).jpg" alt="">
-            <h2 class="text-[17px] mt-5 font-[Sora] font-[500] text-black">Fourth Sunday</h2>
-            <p>African Praise Service</p>
+            <img class="rounded-[10px] w-full" src="images/download (1).jpg" alt="Fourth Sunday">
+            <h2 class="text-base md:text-lg mt-5 font-sora font-medium text-black">Fourth Sunday</h2>
+            <p class="text-sm md:text-base">African Praise Service</p>
         </div>
         <div>
-            <img class="rounded-[10px]" src="images/_MG_9165.jpg" alt="">
-            <h2 class="text-[17px] mt-5 font-[Sora] font-[500] text-black">Fifth Sunday</h2>
-            <p>Healing and Restoration Service</p>
+            <img class="rounded-[10px] w-full" src="images/_MG_9165.jpg" alt="Fifth Sunday">
+            <h2 class="text-base md:text-lg mt-5 font-sora font-medium text-black">Fifth Sunday</h2>
+            <p class="text-sm md:text-base">Healing and Restoration Service</p>
         </div>
     </div>
 </section>
 
-<section id="event" class="">
-    <div class="relative h-[600px] bg-cover bg-center flex flex-col justify-center text-white px-5" 
-     style="background-image: url('./images/magi.jpg');">
+<!--Event Section-->
+<section id="event">
+    <div class="relative h-[500px] md:h-[600px] bg-cover bg-center flex flex-col justify-center text-white px-4 md:px-5" 
+         style="background-image: url('./images/magi.jpg');">
+        
+        <div class="absolute inset-0 bg-black/75"></div>
 
-  <!-- Dark overlay -->
-  <div class="absolute inset-0 bg-black/75"></div>
-
-  <!-- Content (above overlay) -->
-  <div class="relative z-10 left-[70px] top-16">
-    <h1 class="text-4xl w-[60%] md:text-6xl font-bold mb-4 font-[Sora]">
-      Upcoming Events</h1>
-    <p class="text-lg md:text-2xl mb-8 font-[Sora]">
-      <span class="text-green-800 font-[600] font-[Sora]">Christmas Carol Service</span>
-    <p class="text-lg md:text-2xl mb-8 font-[Sora]">
-      Sunday December 22, 2025.</p>
-  </div>
-</div>
+        <div class="relative z-10 px-4 md:left-[70px] md:top-16 text-center md:text-left">
+            <h1 class="text-2xl md:text-4xl lg:text-6xl font-bold mb-4 font-sora w-full md:w-[60%]">
+                Upcoming Events
+            </h1>
+            <p class="text-base md:text-lg lg:text-2xl mb-4 font-sora">
+                <span class="text-green-800 font-semibold font-sora">Christmas Carol Service</span>
+            </p>
+            <p class="text-base md:text-lg lg:text-2xl font-sora">
+                Sunday December 22, 2025.
+            </p>
+        </div>
+    </div>
 </section>
 
 <!-- Footer Section -->
-<footer class="bg-[#0f172a] text-white py-16 px-14 font-[Sora]">
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
-    <!-- Logo & Description -->
-    <div>
-      <img class="h-16 mb-4" src="images/Rccg_logo.png" alt="RCCG Logo">
-      
-      <div class="flex gap-4 mt-5">
-        <a href="#" class="text-gray-400 hover:text-green-500"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" class="text-gray-400 hover:text-green-500"><i class="fab fa-instagram"></i></a>
-        <a href="#" class="text-gray-400 hover:text-green-500"><i class="fab fa-youtube"></i></a>
-        <a href="#" class="text-gray-400 hover:text-green-500"><i class="fab fa-twitter"></i></a>
-      </div>
-    </div>
+<footer class="bg-[#0f172a] text-white py-10 md:py-16 px-6 md:px-14 font-sora">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+        <!-- Logo & Description -->
+        <div>
+            <img class="h-12 md:h-16 mb-4" src="images/Rccg_logo.png" alt="RCCG Logo">
+            <div class="flex gap-4 mt-5">
+                <a href="#" class="text-gray-400 hover:text-green-500 text-xl"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-gray-400 hover:text-green-500 text-xl"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-gray-400 hover:text-green-500 text-xl"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="text-gray-400 hover:text-green-500 text-xl"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
 
-    <!-- Quick Links -->
-    <div>
-      <h4 class="text-xl font-semibold mb-4 text-green-500 ">Quick Links</h4>
-      <ul class="space-y-3 text-gray-400">
-        <li><a href="#" class="hover:text-white transition">Home</a></li>
-        <li><a href="#" class="hover:text-white transition">Who We Are</a></li>
-        <li><a href="#" class="hover:text-white transition">Our Programs</a></li>
-        <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
-      </ul>
-    </div>
+        <!-- Quick Links -->
+        <div>
+            <h4 class="text-lg md:text-xl font-semibold mb-4 text-green-500">Quick Links</h4>
+            <ul class="space-y-3 text-gray-400 text-sm md:text-base">
+                <li><a href="#" class="hover:text-white transition">Home</a></li>
+                <li><a href="#" class="hover:text-white transition">Who We Are</a></li>
+                <li><a href="#" class="hover:text-white transition">Our Programs</a></li>
+                <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
+            </ul>
+        </div>
 
-    <!-- Service Times -->
-    <div>
-      <h4 class="text-xl font-semibold mb-4 text-green-500">Service Times</h4>
-      <ul class="space-y-3 text-gray-400">
-        <li>Sunday Service – 9:00AM</li>
-        <li>Tuesday Digging Deep – 5:00PM</li>
-        <li>Thursday Faith Clinic – 5:00PM</li>
-        <li>Command the Month – 6:00AM (1st day of the month)</li>
-      </ul>
-    </div>
+        <!-- Service Times -->
+        <div>
+            <h4 class="text-lg md:text-xl font-semibold mb-4 text-green-500">Service Times</h4>
+            <ul class="space-y-3 text-gray-400 text-sm md:text-base">
+                <li>Sunday Service – 9:00AM</li>
+                <li>Tuesday Digging Deep – 5:00PM</li>
+                <li>Thursday Faith Clinic – 5:00PM</li>
+                <li>Command the Month – 6:00AM (1st day of the month)</li>
+            </ul>
+        </div>
 
-    <!-- Contact -->
-    <div>
-      <h4 class="text-xl font-semibold mb-4 text-green-500">Contact Us</h4>
-      <p class="text-gray-400 mb-3">
-        RCCG Citadel of God<br>
-        29 Main School Road, Opposite Silent Zone, Eket, Akwa Ibom State, Nigeria
-      </p>
-      <p class="text-gray-400 mb-2"><i class="icofont-phone"></i> +234 806 454 4616</p>
-      <p class="text-gray-400"><i class="icofont-email"></i> info@rccgcog.org</p>
+        <!-- Contact -->
+        <div>
+            <h4 class="text-lg md:text-xl font-semibold mb-4 text-green-500">Contact Us</h4>
+            <p class="text-gray-400 mb-3 text-sm md:text-base">
+                RCCG Citadel of God<br>
+                29 Main School Road, Opposite Silent Zone, Eket, Akwa Ibom State, Nigeria
+            </p>
+            <p class="text-gray-400 mb-2 text-sm md:text-base">📞 +234 806 454 4616</p>
+            <p class="text-gray-400 text-sm md:text-base">✉️ info@rccgcog.org</p>
+        </div>
     </div>
-  </div>
-  <div><p class="text-gray-400 leading-relaxed text-center mt-10">
-    Jesus Christ the same yesterday, and today, and forever. Heb 13:8
-      </p></div>
-  <div class="border-t border-gray-700 mt-6 pt-6 text-center text-gray-500 text-sm">
-    © <span id="year"></span> RCCG Citadel of God, Eket. All Rights Reserved.
-  </div>
+    
+    <div>
+        <p class="text-gray-400 leading-relaxed text-center mt-10 text-sm md:text-base">
+            Jesus Christ the same yesterday, and today, and forever. Heb 13:8
+        </p>
+    </div>
+    
+    <div class="border-t border-gray-700 mt-6 pt-6 text-center text-gray-500 text-xs md:text-sm">
+        © <span id="year"></span> RCCG Citadel of God, Eket. All Rights Reserved.
+    </div>
 </footer>
 
 <script>
-  // Auto-update footer year
-  document.getElementById("year").textContent = new Date().getFullYear();
-</script>
-<script>
-  AOS.init({
-    duration: 1200, // animation duration in ms
-    once: true, // animate only once
-    easing: 'ease-in-out'
-  });
+    document.getElementById("year").textContent = new Date().getFullYear();
+    
+    AOS.init({
+        duration: 1200,
+        once: true,
+        easing: 'ease-in-out'
+    });
+
+    // Mobile menu functionality
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const closeMenuBtn = document.getElementById('close-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuOverlay = document.getElementById('menu-overlay');
+    const whoWeAreBtn = document.getElementById('who-we-are-btn');
+    const whoWeAreSubmenu = document.getElementById('who-we-are-submenu');
+    
+    // Open menu
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.add('active');
+        menuOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    });
+    
+    // Close menu
+    const closeMenu = () => {
+        mobileMenu.classList.remove('active');
+        menuOverlay.classList.remove('active');
+        document.body.style.overflow = ''; // Restore scrolling
+    };
+    
+    closeMenuBtn.addEventListener('click', closeMenu);
+    menuOverlay.addEventListener('click', closeMenu);
+    
+    // Toggle submenu
+    whoWeAreBtn.addEventListener('click', () => {
+        whoWeAreSubmenu.classList.toggle('hidden');
+        const icon = whoWeAreBtn.querySelector('i');
+        icon.classList.toggle('fa-chevron-down');
+        icon.classList.toggle('fa-chevron-up');
+    });
+    
+    // Close menu when clicking a link
+    const menuLinks = mobileMenu.querySelectorAll('a');
+    menuLinks.forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
 </script>
 
 </body>
