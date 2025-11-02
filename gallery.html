@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | RCCG Citadel of God</title>
+  <link rel="stylesheet" href="./src/output.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+</head>
+<body class="font-[Sora]">
+
+<!-- Navbar (reuse same as index.html) -->
+<div class="font-[Sora]">
+    <ul class="flex gap-10 relative">
+      <li><a href="index.html">Home</a></li>
+
+      <!-- Dropdown Parent -->
+      <li class="relative group cursor-pointer">
+        <a href="#" class="flex items-center gap-1">Who We Are</a>
+
+        <!-- Dropdown Menu -->
+        <ul class="absolute left-0 mt-2 w-64 bg-white text-black rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+          <li>
+            <a href="#vision" class="block px-4 py-2 hover:bg-gray-100">Vision / Mission Statement</a>
+          </li>
+          <li>
+            <a href="beliefs.html" class="block px-4 py-2 hover:bg-gray-100">Our Beliefs</a>
+          </li>
+        </ul>
+      </li>
+
+      <li><a href="#programmes">Our Programmes</a></li>
+      <li><a href="#event">Upcoming Events</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul>
+  </div>
+
+  <!-- Button -->
+  <button class="py-3 px-4 font-[Sora] bg-green-800 text-white">Welcome Home!</button>
+</div><!-- Hero Section -->
+<section class="relative h-[400px] bg-cover bg-center flex items-center justify-center text-white"
+  style="background-image: url('./images/gallery.jpg');">
+  <div class="absolute inset-0 bg-black/60"></div>
+  <h1 class="relative z-10 text-5xl font-bold">Our Gallery</h1>
+</section>
+
+<!-- Gallery Section -->
+<section class="py-20 px-14 bg-[#f8f8f8]">
+  <h2 class="text-3xl font-semibold mb-10 text-center">Moments in <span class="text-green-800">Citadel</span></h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <!-- Single Image Card -->
+    <div class="relative group cursor-pointer">
+      <img src="images/_MG_9122.jpg" alt="" class="rounded-lg w-full h-64 object-cover shadow-md">
+      <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition">
+        <div class="flex items-center justify-center h-full">
+          <i class="fas fa-search text-white text-2xl"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 px-14 bg-[#f8f8f8]">
+  <h2 class="text-3xl font-semibold mb-10 text-center">Life in <span class="text-green-800">Citadel</span></h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <img data-aos="fade-up" data-aos-delay="100" class="rounded-xl shadow-md" src="images/_MG_9078.jpg" alt="">
+    <img data-aos="fade-up" data-aos-delay="200" class="rounded-xl shadow-md" src="images/_MG_9134.jpg" alt="">
+    <img data-aos="fade-up" data-aos-delay="300" class="rounded-xl shadow-md" src="images/cog1.jpg" alt="">
+    <img data-aos="fade-up" data-aos-delay="400" class="rounded-xl shadow-md" src="images/cog3.jpg" alt="">
+  </div>
+</section>
+
+<script>
+  AOS.init({ duration: 800, once: true });
+</script>

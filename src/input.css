@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+#first-section{
+    background-blend-mode: darken;
+        background-color: rgba(0, 0, 0, 0.683);
+}
+
+html {
+  scroll-behavior: smooth;
+}
